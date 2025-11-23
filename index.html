@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yummy</title>
+    <!-- Bootstrap OR Tailwind (use only one) -->
+    <link rel="stylesheet" href="./css/all.min.css" />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" href="./css/inde.css" />
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <!-- 80% Hidden Menu -->
+      <div class="menu-panel">
+        <ul>
+          <li><a href="#">Search</a></li>
+          <li><a href="#">Categories</a></li>
+          <li><a href="#">Area</a></li>
+          <li><a href="#">Ingredients</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+
+        <!-- Bottom: Social Icons and Copyright -->
+        <div class="text-center">
+          <div class="flex justify-center space-x-4 mb-2">
+            <i class="fab fa-facebook text-white text-lg"></i>
+            <i class="fab fa-twitter text-white text-lg"></i>
+            <i class="fas fa-globe text-white text-lg"></i>
+          </div>
+          <p class="text-xs text-white">
+        Copyright Â© 2019 All Rights
+Reserved.
+          </p>
+        </div>
+      </div>
+
+      <!-- 20% White Sidebar -->
+      <div class="sidebar">
+        <div class="top">
+          <img src="./img/logo.png" alt="logo" />
+        </div>
+
+        <div class="middle">
+          <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="bottom d-flex flex-column align-items-center gap-3">
+        <i class="fa-solid fa-globe"></i>
+        <i class="fa-solid fa-share-nodes"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid page-content">
+      <div class="row" id="filterContainer"></div>
+      <div class="row mt-4" id="mealsContainer"></div>
+      <div class="row mt-4 d-none" id="mealDetails"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/index.js"></script>
+  </body>
+</html>
