@@ -22,7 +22,6 @@ function displayMeals(meals) {
     mealsContainer.innerHTML = '';
     mealsContainer.classList.remove('d-none');
     mealDetails.classList.add('d-none');
-    // ❌ Removed filterContainer.classList.add("d-none");
 
     meals.forEach(meal => {
         const div = document.createElement('div');
@@ -41,7 +40,6 @@ function displayMeals(meals) {
 }
 
 async function showMealDetails(id) { const res = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`); const data = await res.json(); const meal = data.meals[0]; hideAll(); mealDetails.classList.remove('d-none'); mealDetails.innerHTML = `<div class="meal-details-container d-flex flex-wrap"> <div class="col-md-4"> <img src="${meal.strMealThumb}" class="meal-details-img "> <h2 class="text-white">${meal.strMeal}</h2> </div> <div class="col-md-8 ps-4 text-white"> <h2>Instructions</h2> <p class="instructions-text">${meal.strInstructions}</p> <h3>Area : <span>${meal.strArea}</span></h3> <h3>Category : <span>${meal.strCategory}</span></h3> <h3>Recipes :</h3> <div class="ingredients-box"> ${getIngredients(meal) .split(",") .map(i => `<span class="ingredient-pill">${i}</span>`) .join("")} </div> <h3>Tags :</h3> <div class="tags-box"> ${(meal.strTags || "") .split(",") .map(tag => tag ? `<span class="tag-pill">${tag}</span>` : "") .join("")} </div> <div class="mt-3"> <a href="${meal.strSource}" target="_blank" class="btn btn-success me-2">Source</a> <a href="${meal.strYoutube}" target="_blank" class="btn btn-danger">YouTube</a> </div> </div> </div> `; } function getIngredients(meal) { let ingredients = []; for (let i = 1; i <= 20; i++) { if (meal[`strIngredient${i}`]) { ingredients.push(`${meal[`strIngredient${i}`]} (${meal[`strMeasure${i}`]})`); } } return ingredients.join(', '); }
-// Show first 20 meals on load
 window.onload = async () => {
     const res = await fetch('https://www.themealdb.com/api/json/v1/1/search.php?s=');
     const data = await res.json();
@@ -54,10 +52,8 @@ const links = document.querySelectorAll(".menu-panel ul li a");
 links.forEach(link => {
     link.addEventListener("click", async (e) => {
 
-        // close menu panel
         wrapper.classList.remove("active-menu");
 
-        // reset hamburger icon
         burger.classList.remove("active");
 
         hideAll();
@@ -136,16 +132,12 @@ async function showCategories() {
             <p>${cat.strCategoryDescription.substring(0, 100)}...</p>
         `;
 
-        // Click to show meals (replace categories)
         card.addEventListener('click', async () => {
-            // Hide categories container
             filterContainer.classList.add('d-none');
 
-            // Fetch meals for this category
             const resMeals = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?c=${cat.strCategory}`);
             const dataMeals = await resMeals.json();
 
-            // Display meals
             displayMeals(dataMeals.meals);
         });
 
@@ -156,7 +148,6 @@ async function showCategories() {
     });
 }
 
-// =========================================================
 
 
 // ================= Area =================
@@ -178,7 +169,6 @@ async function showArea() {
         const card = document.createElement('div');
         card.classList.add('p-4', 'text-center', 'area-card', 'mb-3');
         card.style.cursor = "pointer";
-        // card.style.backgroundColor = "#4a90e2"; // optional color
         card.style.borderRadius = "12px";
         card.style.color = "white";
 
@@ -189,16 +179,12 @@ async function showArea() {
         title.classList.add('fw-bold');
         title.textContent = area.strArea;
 
-        // Click handler: fetch meals and replace area cards
         card.addEventListener('click', async () => {
-            // Hide area cards
             filterContainer.classList.add('d-none');
 
-            // Fetch meals under this area
             const resMeals = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?a=${area.strArea}`);
             const dataMeals = await resMeals.json();
 
-            // Show meals
             displayMeals(dataMeals.meals);
         });
 
@@ -228,7 +214,6 @@ async function showIngredients() {
         const card = document.createElement('div');
         card.classList.add('p-3', 'text-white', 'h-100', 'text-center', 'ingredient-card');
         card.style.cursor = "pointer";
-        // card.style.backgroundColor = "#e67e22"; // optional color
         card.style.borderRadius = "12px";
 
         const icon = document.createElement('i');
@@ -244,17 +229,13 @@ async function showIngredients() {
             ? ing.strDescription.slice(0, 90) + "..."
             : "No description available.";
 
-        // Click to show meals for this ingredient
         card.addEventListener('click', async () => {
-            // Hide ingredient cards
             filterContainer.classList.add('d-none');
 
-            // Fetch meals using this ingredient
             const resMeals = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${ing.strIngredient}`);
             const dataMeals = await resMeals.json();
 
-            // Display meals
-            displayMeals(dataMeals.meals); // show all meals
+            displayMeals(dataMeals.meals); 
         });
 
         card.appendChild(icon);

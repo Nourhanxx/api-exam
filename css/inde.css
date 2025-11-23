@@ -154,8 +154,8 @@ body {
 .meal-img-box {
     position: relative;
     width: 100%;
-    overflow: hidden; /* ensure overlay doesn't spill outside */
-    border-radius: 12px; /* round corners for overlay too */
+    overflow: hidden; 
+        border-radius: 12px; 
 }
 
 /* Image */
@@ -179,12 +179,10 @@ body {
     justify-content: center;
     align-items: center;
 
-    /* start hidden by moving it down */
     transform: translateY(100%);
     transition: transform 0.45s ease;
 }
 
-/* Slide up on hover */
 .meal-img-box:hover .meal-overlay {
     transform: translateY(0);
 }
@@ -247,7 +245,7 @@ meal img description
 }
 
 .category-card {
-    overflow: hidden;        /* important */
+    overflow: hidden;     
     border-radius: 12px;
 }
 
@@ -271,8 +269,7 @@ meal img description
 }
 
 .category-card:hover .category-overlay {
-    transform: translateY(0);      /* slide up on hover */
-}
+    transform: translateY(0);     }
 
 .category-overlay h5 {
     margin: 0;
@@ -285,12 +282,10 @@ meal img description
     margin-top: 5px;
 }
 
-/* Smooth animation */
 .hamburger span {
     transition: 0.4s;
 }
 
-/* Hamburger → X */
 .hamburger.active span:nth-child(1) {
     transform: translateY(9px) rotate(45deg);
 }
